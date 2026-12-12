@@ -10,8 +10,14 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "paths": {
-      "@/*": ["./intellecta-ui-kit/reference-components/*"]
+      "@/*": ["./starck-account-ui-kit/components/*"]
     }
   },
-  "include": ["intellecta-ui-kit/reference-components/**/*.ts", "intellecta-ui-kit/reference-components/**/*.tsx"]
+  "include": [
+    "starck-account-ui-kit/components/**/*.ts",
+    "starck-account-ui-kit/components/**/*.tsx",
+    "starck-account-ui-kit/templates/**/*.tsx",
+    "intellecta-ui-kit/reference-components/**/*.ts",
+    "intellecta-ui-kit/reference-components/**/*.tsx"
+  ]
 }

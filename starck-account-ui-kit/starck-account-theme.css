@@ -1,0 +1,351 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* ============================================================================
+   STARCK INDUSTRIES — GLOBAL SCROLLBAR SUPPRESSION & CLIPPING (MANDATORY)
+   ============================================================================ */
+html,
+body,
+*,
+*::before,
+*::after {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  box-sizing: border-box;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0px !important;
+  height: 0px !important;
+  background: transparent !important;
+}
+
+html,
+body {
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ============================================================================
+   STARCK ACCOUNT HUB — 3-SURFACE DESIGN TOKENS
+   ============================================================================ */
+:root {
+  --starck-canvas-start: #f6f7fa;
+  --starck-canvas-mid: #eceef2;
+  --starck-canvas-end: #e5e7ed;
+  --starck-shell: #f2f3f6;
+  --starck-surface: #ffffff;
+  --starck-ink: #18181b;
+  --starck-obsidian: #232428;
+  --starck-muted: #52525b;
+  --starck-lime: #c5e86c;
+  --starck-lavender: #bdb9f6;
+  --starck-slate: #d7dbe3;
+}
+
+.dark {
+  --starck-canvas-start: #181a20;
+  --starck-canvas-mid: #111318;
+  --starck-canvas-end: #0d0e12;
+  --starck-shell: #1b1d22;
+  --starck-surface: #13151a;
+  --starck-ink: #f4f5f7;
+  --starck-obsidian: #f4f5f7;
+  --starck-muted: #a1a1aa;
+}
+
+.dark body {
+  background-color: #0d0e12;
+  color: #f4f5f7;
+}
+
+/* ============================================================================
+   STARCK WATER GLASS (OPTICAL LIQUID GLASS) SURFACE SYSTEM
+   ============================================================================ */
+.starck-glass-clear {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(248, 250, 252, 0.42) 55%,
+    rgba(255, 255, 255, 0.56) 100%
+  );
+  backdrop-filter: blur(14px) saturate(165%);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  box-shadow:
+    0 4px 14px -4px rgba(15, 23, 42, 0.08),
+    0 1px 2px rgba(15, 23, 42, 0.05),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1.5px rgba(15, 23, 42, 0.06),
+    0 0 0 1px rgba(15, 23, 42, 0.075);
+}
+
+.dark .starck-glass-clear {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0.06) 55%,
+    rgba(255, 255, 255, 0.10) 100%
+  );
+  box-shadow:
+    0 6px 18px -4px rgba(0, 0, 0, 0.42),
+    0 1px 2px rgba(0, 0, 0, 0.25),
+    inset 0 1.25px 1px rgba(255, 255, 255, 0.26),
+    inset 0 -1px 1.5px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.starck-glass-active-light {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(248, 249, 251, 0.88) 100%
+  );
+  backdrop-filter: blur(16px) saturate(175%);
+  -webkit-backdrop-filter: blur(16px) saturate(175%);
+  box-shadow:
+    0 4px 12px -2px rgba(15, 23, 42, 0.09),
+    0 1px 2px rgba(15, 23, 42, 0.05),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
+    inset 0 -1px 1px rgba(15, 23, 42, 0.05),
+    0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+.dark .starck-glass-active-light {
+  background: linear-gradient(
+    160deg,
+    rgba(63, 63, 70, 0.92) 0%,
+    rgba(39, 39, 42, 0.90) 100%
+  );
+  box-shadow:
+    0 4px 12px -2px rgba(0, 0, 0, 0.45),
+    inset 0 1.25px 1px rgba(255, 255, 255, 0.24),
+    0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.starck-glass-obsidian {
+  background: linear-gradient(
+    155deg,
+    rgba(45, 46, 52, 0.96) 0%,
+    rgba(29, 30, 34, 0.98) 65%,
+    rgba(22, 23, 27, 1) 100%
+  );
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow:
+    0 8px 20px -6px rgba(15, 23, 42, 0.28),
+    0 1px 2px rgba(15, 23, 42, 0.14),
+    inset 0 1.25px 1px rgba(255, 255, 255, 0.24),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.dark .starck-glass-obsidian {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(235, 238, 243, 0.94) 100%
+  );
+  box-shadow:
+    0 8px 22px -6px rgba(0, 0, 0, 0.45),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+/* High-opacity frosted dropdown surface — prevents underlying content bleed-through */
+.starck-glass-dropdown {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.99) 0%,
+    rgba(249, 250, 252, 0.98) 100%
+  );
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow:
+    0 20px 48px -12px rgba(15, 23, 42, 0.22),
+    0 4px 12px rgba(15, 23, 42, 0.08),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
+    inset 0 -1px 1.5px rgba(15, 23, 42, 0.05),
+    0 0 0 1px rgba(15, 23, 42, 0.09);
+}
+
+.dark .starck-glass-dropdown {
+  background: linear-gradient(
+    160deg,
+    rgba(24, 26, 32, 0.99) 0%,
+    rgba(19, 21, 26, 0.98) 100%
+  );
+  box-shadow:
+    0 22px 48px -12px rgba(0, 0, 0, 0.72),
+    inset 0 1.25px 1px rgba(255, 255, 255, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+@supports (backdrop-filter: url(#starck-water-pill)) {
+  .starck-refract-pill {
+    backdrop-filter: url(#starck-water-pill) blur(10px) saturate(160%);
+    -webkit-backdrop-filter: url(#starck-water-pill) blur(10px) saturate(160%);
+  }
+}
+
+/* Soft top & bottom fade mask for scrollable workspace */
+.starck-scroll-fade {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0px,
+    #000 18px,
+    #000 calc(100% - 36px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0px,
+    #000 18px,
+    #000 calc(100% - 36px),
+    transparent 100%
+  );
+}
+
+/* ============================================================================
+   PHYSICS-SMOOTH ANIMATIONS, CROSS-DISSOLVE & MICRO-INTERACTIONS
+   ============================================================================ */
+@keyframes starck-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* Ends with transform/filter none so fixed children never trap inside module container */
+@keyframes starck-module-enter {
+  0% {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateY(6px) scale(0.996);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+@keyframes starck-drawer-in {
+  0% {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes starck-modal-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes starck-dissolve-in {
+  0% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+    transform: scale(1);
+  }
+}
+
+@keyframes starck-dissolve-out {
+  0% {
+    opacity: 1;
+    filter: none;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(1.05);
+  }
+}
+
+@keyframes starck-item-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-starck-ripple {
+  animation: starck-ripple 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-starck-module {
+  animation: starck-module-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-starck-drawer {
+  animation: starck-drawer-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-starck-modal {
+  animation: starck-modal-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-starck-dissolve-in {
+  animation: starck-dissolve-in 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-starck-dissolve-out {
+  animation: starck-dissolve-out 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-starck-item {
+  animation: starck-item-pop 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.starck-theme-transition,
+.starck-theme-transition section,
+.starck-theme-transition header,
+.starck-theme-transition aside,
+.starck-theme-transition div,
+.starck-theme-transition button,
+.starck-theme-transition p,
+.starck-theme-transition span,
+.starck-theme-transition h1,
+.starck-theme-transition h2,
+.starck-theme-transition h3 {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+  transition-duration: 280ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.starck-transition {
+  transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}

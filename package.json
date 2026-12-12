@@ -1,11 +1,13 @@
 {
-  "name": "intellecta-reference-ui-kit",
-  "version": "1.0.0",
+  "name": "alankara-ui-kit",
+  "version": "2.0.0",
   "private": true,
-  "description": "Portable Intellecta Reference UI Kit with Starck Water Glass controls and Starck Industries UI/UX standards.",
+  "description": "Starck Account Reference UI Kit & Alankara Water Glass System — Portable production UI kit with Starck Industries UI/UX Design Standards & Anti-Clutter Protocol.",
   "exports": {
-    ".": "./intellecta-ui-kit/reference-components/index.ts",
-    "./theme.css": "./intellecta-ui-kit/intellecta-theme.css"
+    ".": "./starck-account-ui-kit/components/index.ts",
+    "./theme.css": "./starck-account-ui-kit/starck-account-theme.css",
+    "./intellecta": "./intellecta-ui-kit/reference-components/index.ts",
+    "./intellecta/theme.css": "./intellecta-ui-kit/intellecta-theme.css"
   },
   "peerDependencies": {
     "lucide-react": ">=0.450.0",
